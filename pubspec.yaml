@@ -71,6 +71,7 @@ dependencies:
 
 
 dev_dependencies:
+  
   flutter_test:
     sdk: flutter
 
@@ -84,6 +85,7 @@ dev_dependencies:
   freezed: 
   json_serializable: ^6.9.0
   retrofit_generator: ^10.0.6
+  flutter_native_splash: ^2.4.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -97,8 +99,19 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/fonts/
     - assets/i18n/
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  #image: assets/images/logo.png
+  android: true
+  ios: true
+  fullscreen: true
+  android_gravity: center
+  ios_content_mode: center
+
+
+    
 
 
 flutter_assets:

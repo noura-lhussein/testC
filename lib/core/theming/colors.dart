@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ColorsManager {
-  static const Color appColor = Color(0xFF4E86F7);
+  static const Color appColor = Color(0xFF00A3A2);
   static const Color appColor2 = Color(0xFF024044);
   static const Color white = Color(0xFFFFFFFF);
   static const Color tranWhite = Color(0x5EFFFFFF);

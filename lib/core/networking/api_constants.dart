@@ -1,47 +1,17 @@
 class ApiConstants {
   // BASE URL
-  static const String url = "https://api.workiom.club";
+  static const String url = "http://46.202.159.237:8000";
 
   // Main API Base
   static const String apiBaseUrl = "$url/";
 
-  // (لو تحتاج صور)
-  static const String imageBaseUrl = "$url/storage/app/public/";
 
-  // -------------------------------
-  // 🔐 AUTH (Your Existing APIs)
-  // -------------------------------
+
+
   static const String login = "auth/login";
-  static const String register = "auth/register";
-  static const String forgetPassword = "auth/forgot-password";
-  static const String resetPassword = "auth/reset-password";
 
-  // -------------------------------
-  // 🌐 WORKIOM APIs (From Document)
-  // -------------------------------
 
-  /// SESSION
-  static const String getCurrentLoginInformations =
-      "/api/services/app/Session/GetCurrentLoginInformations";
-
-  /// EDITIONS
-  static const String getEditionsForSelect =
-      "/api/services/app/TenantRegistration/GetEditionsForSelect";
-
-  /// PASSWORD COMPLEXITY
-  static const String getPasswordComplexitySetting =
-      "/api/services/app/Profile/GetPasswordComplexitySetting";
-
-  /// TENANT AVAILABILITY
-  static const String isTenantAvailable =
-      "/api/services/app/Account/IsTenantAvailable";
-
-  /// REGISTER TENANT
-  static const String registerTenant =
-      "/api/services/app/TenantRegistration/RegisterTenant";
-
-  /// AUTHENTICATE (LOGIN TOKEN)
-  static const String authenticate = "/api/TokenAuth/Authenticate";
+ 
 }
 
 

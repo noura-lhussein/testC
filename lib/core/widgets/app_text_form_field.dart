@@ -81,18 +81,21 @@ class AppTextFormField extends StatelessWidget {
           textAlign: isleft ?? TextAlign.start,
           readOnly: readOnly ?? false,
           keyboardType: keyboardType ?? TextInputType.emailAddress,
-          cursorColor: ColorsManager.appColor,
+          cursorColor: ColorsManager.black,
           controller: controller,
           decoration: InputDecoration(
             isDense: true,
-            contentPadding: contentPadding ??
+            contentPadding:
+                contentPadding ??
                 EdgeInsets.symmetric(horizontal: 15.w, vertical: 13.h),
-            focusedBorder: focusedBorder ??
+            focusedBorder:
+                focusedBorder ??
                 OutlineInputBorder(
                   borderRadius: radius,
-                  borderSide: BorderSide(color: ColorsManager.appColor),
+                  borderSide: BorderSide(color: ColorsManager.black),
                 ),
-            enabledBorder: enabledBorder ??
+            enabledBorder:
+                enabledBorder ??
                 OutlineInputBorder(
                   borderRadius: radius,
                   borderSide: BorderSide(color: color),
@@ -113,7 +116,7 @@ class AppTextFormField extends StatelessWidget {
                 ? IconButton(
                     icon: Icon(
                       isObscured ? Icons.visibility_off : Icons.visibility,
-                      color: ColorsManager.darkGray,
+                      color: const Color(0xFFE0E0E0),
                     ),
                     onPressed: () {
                       if (_obscureText != null) {

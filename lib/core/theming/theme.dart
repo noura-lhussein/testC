@@ -16,7 +16,7 @@ class CustomTheme {
     // hintColor: ColorsManager.lightBlack,
     // cardColor: ColorsManager.gray,
     useMaterial3: true,
-    textTheme: GoogleFonts.rubikTextTheme(),
+    textTheme: GoogleFonts.tajawalTextTheme(),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith<Color>(
         (states) => lightThemeColor,
@@ -50,7 +50,7 @@ class CustomTheme {
     brightness: Brightness.dark,
     scaffoldBackgroundColor: black,
     useMaterial3: true,
-    textTheme: GoogleFonts.rubikTextTheme(),
+    textTheme: GoogleFonts.tajawalTextTheme(),
     switchTheme: SwitchThemeData(
       trackColor: WidgetStateProperty.resolveWith<Color>(
         (states) => darkThemeColor,

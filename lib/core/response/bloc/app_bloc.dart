@@ -16,7 +16,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     on<ChangeBottomNavIndexEvent>(_changeBottomNavIndexFunction);
   }
 
-  String currentLanguage = 'en';
+  String currentLanguage = 'ar';
 
   /// ---------------------------------------------------------------------------
   /// Initialize language from local storage

@@ -10,12 +10,12 @@ ApiErrorModel _$ApiErrorModelFromJson(Map<String, dynamic> json) =>
     ApiErrorModel(
       message: json['message'] as String?,
       code: (json['code'] as num?)?.toInt(),
-      data: json['data'],
+      errors: json['errors'] as Map<String, dynamic>?,
     );
 
 Map<String, dynamic> _$ApiErrorModelToJson(ApiErrorModel instance) =>
     <String, dynamic>{
       'message': instance.message,
-      'data': instance.data,
       'code': instance.code,
+      'errors': instance.errors,
     };

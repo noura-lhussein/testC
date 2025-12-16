@@ -1,6 +1,7 @@
 // ignore_for_file: constant_identifier_names, non_constant_identifier_names
 
 import 'package:dio/dio.dart';
+import 'package:untitled/core/helpers/prints.dart';
 
 import 'api_constants.dart';
 import 'api_error_model.dart';
@@ -149,16 +150,50 @@ class ErrorHandler implements Exception {
 
   ErrorHandler.handle(dynamic error) {
     if (error is DioException) {
-      // dio error so its an error from response of the API or from dio itself
-      apiErrorModel = _handleError(error);
+      apiErrorModel = _handleDioError(error);
     } else {
-      // default error
       apiErrorModel = DataSource.DEFAULT.getFailure();
     }
   }
 }
 
+ApiErrorModel _handleDioError(DioException error) {
+  switch (error.type) {
+    case DioExceptionType.connectionTimeout:
+      return DataSource.CONNECT_TIMEOUT.getFailure();
+
+    case DioExceptionType.sendTimeout:
+      return DataSource.SEND_TIMEOUT.getFailure();
+
+    case DioExceptionType.receiveTimeout:
+      return DataSource.RECIEVE_TIMEOUT.getFailure();
+
+    case DioExceptionType.cancel:
+      return DataSource.CANCEL.getFailure();
+
+    case DioExceptionType.connectionError:
+      return DataSource.NO_INTERNET_CONNECTION.getFailure();
+
+    case DioExceptionType.badResponse:
+      final data = error.response?.data;
+      final statusCode = error.response?.statusCode;
+
+      if (data is Map<String, dynamic>) {
+        return ApiErrorModel.fromJson(data);
+      }
+
+      return ApiErrorModel(
+        code: statusCode,
+        message: 'حدث خطأ من السيرفر',
+      );
+
+    default:
+      return DataSource.DEFAULT.getFailure();
+  }
+}
+
 ApiErrorModel _handleError(DioException error) {
+  printGreen(error.type.toString());
   switch (error.type) {
     case DioExceptionType.connectionTimeout:
       return DataSource.CONNECT_TIMEOUT.getFailure();

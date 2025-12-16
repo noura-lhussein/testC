@@ -12,7 +12,7 @@ part of 'auth_datasource.dart';
 
 class _AuthDataSource implements AuthDataSource {
   _AuthDataSource(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://api.workiom.club/';
+    baseUrl ??= 'http://46.202.159.237:8000/';
   }
 
   final Dio _dio;
@@ -22,97 +22,7 @@ class _AuthDataSource implements AuthDataSource {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ApiEnvelope<dynamic>> getCurrentLoginInformations() async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ApiEnvelope<dynamic>>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/api/services/app/Session/GetCurrentLoginInformations',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<dynamic> _value;
-    try {
-      _value = ApiEnvelope<dynamic>.fromJson(
-        _result.data!,
-        (json) => json as dynamic,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ApiEnvelope<dynamic>> getEditionsForSelect() async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ApiEnvelope<dynamic>>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/api/services/app/TenantRegistration/GetEditionsForSelect',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<dynamic> _value;
-    try {
-      _value = ApiEnvelope<dynamic>.fromJson(
-        _result.data!,
-        (json) => json as dynamic,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ApiEnvelope<PasswordComplexity>> getPasswordComplexitySetting() async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ApiEnvelope<PasswordComplexity>>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/api/services/app/Profile/GetPasswordComplexitySetting',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<PasswordComplexity> _value;
-    try {
-      _value = ApiEnvelope<PasswordComplexity>.fromJson(
-        _result.data!,
-        (json) => PasswordComplexity.fromJson(json as Map<String, dynamic>),
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ApiEnvelope<dynamic>> isTenantAvailable(
+  Future<ApiEnvelope<ApiErrorModel>> authenticate(
     Map<String, dynamic> body,
   ) async {
     final _extra = <String, dynamic>{};
@@ -120,87 +30,22 @@ class _AuthDataSource implements AuthDataSource {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body);
-    final _options = _setStreamType<ApiEnvelope<dynamic>>(
+    final _options = _setStreamType<ApiEnvelope<ApiErrorModel>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/api/services/app/Account/IsTenantAvailable',
+            'auth/login',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<dynamic> _value;
+    late ApiEnvelope<ApiErrorModel> _value;
     try {
-      _value = ApiEnvelope<dynamic>.fromJson(
+      _value = ApiEnvelope<ApiErrorModel>.fromJson(
         _result.data!,
-        (json) => json as dynamic,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ApiEnvelope<dynamic>> registerTenant(
-    Map<String, dynamic> body,
-    String timeZone,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'timeZone': timeZone};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body);
-    final _options = _setStreamType<ApiEnvelope<dynamic>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/api/services/app/TenantRegistration/RegisterTenant',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<dynamic> _value;
-    try {
-      _value = ApiEnvelope<dynamic>.fromJson(
-        _result.data!,
-        (json) => json as dynamic,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ApiEnvelope<dynamic>> authenticate(Map<String, dynamic> body) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body);
-    final _options = _setStreamType<ApiEnvelope<dynamic>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/api/TokenAuth/Authenticate',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiEnvelope<dynamic> _value;
-    try {
-      _value = ApiEnvelope<dynamic>.fromJson(
-        _result.data!,
-        (json) => json as dynamic,
+        (json) => ApiErrorModel.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, _result);
